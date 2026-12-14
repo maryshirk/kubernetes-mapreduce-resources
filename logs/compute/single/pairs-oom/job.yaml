@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-oom
+  namespace: lab-data
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 240
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: vacancy-pairs:lab
+          imagePullPolicy: Never
+          args: ["one", "--csv", "/input.csv"]
+          resources:
+            requests:
+              cpu: 250m
+              memory: 16Mi
+            limits:
+              cpu: "1"
+              memory: 20Mi
+          volumeMounts:
+            - name: input
+              mountPath: /input.csv
+              readOnly: true
+      volumes:
+        - name: input
+          hostPath:
+            path: "${CSV_HOST_PATH}"
+            type: File

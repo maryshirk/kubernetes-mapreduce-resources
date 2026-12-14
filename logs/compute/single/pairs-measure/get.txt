@@ -1,0 +1,2 @@
+NAME                  READY   STATUS      RESTARTS   AGE   IP          NODE              NOMINATED NODE   READINESS GATES
+pairs-measure-mhwc4   0/1     Completed   0          8s    10.42.0.6   colima-kube-lab   <none>           <none>

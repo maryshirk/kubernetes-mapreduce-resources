@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-reduce
+  namespace: lab-data
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 240
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: vacancy-pairs:lab
+          imagePullPolicy: Never
+          args: ["reduce", "--run-id", "lab-final"]
+          env:
+            - name: LAB_S3_ENDPOINT
+              value: http://rustfs.lab-data.svc.cluster.local:9000
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          resources:
+            requests:
+              cpu: 250m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi

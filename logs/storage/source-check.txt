@@ -1,0 +1,4 @@
+$ S3 head-object s3://it-vacancies/it_vacancies_2024.csv
+$ S3 list-objects-v2 s3://it-vacancies/json/
+it-vacancies it_vacancies_2024.csv 847619384 bytes
+json/ 1000 5437070 bytes

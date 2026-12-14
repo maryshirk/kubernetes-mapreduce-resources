@@ -1,0 +1,2 @@
+NAME                 READY   STATUS      RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+pairs-reduce-5ztld   0/1     Completed   0          3s    10.42.0.20   colima-kube-lab   <none>           <none>

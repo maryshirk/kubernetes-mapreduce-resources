@@ -1,0 +1,28 @@
+1.0.1: Pulling from rustfs/rustfs
+abb701f97046: Pulling fs layer
+e69fdf0542e2: Pulling fs layer
+566c0ae33ddd: Pulling fs layer
+5de55e5ef9c0: Pulling fs layer
+2c1495cae601: Pulling fs layer
+924824124e02: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+44136fa355b3: Download complete
+d3a233a3d5e3: Download complete
+4f4fb700ef54: Download complete
+e69fdf0542e2: Download complete
+abb701f97046: Download complete
+566c0ae33ddd: Download complete
+0868472fb6dc: Download complete
+924824124e02: Download complete
+5de55e5ef9c0: Download complete
+566c0ae33ddd: Pull complete
+924824124e02: Pull complete
+5de55e5ef9c0: Pull complete
+2c1495cae601: Download complete
+e69fdf0542e2: Pull complete
+2c1495cae601: Pull complete
+4f4fb700ef54: Pull complete
+abb701f97046: Pull complete
+Digest: sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c
+Status: Downloaded newer image for rustfs/rustfs:1.0.1
+docker.io/rustfs/rustfs:1.0.1

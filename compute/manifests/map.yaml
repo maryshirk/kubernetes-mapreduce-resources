@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pairs-map
+  namespace: lab-data
+spec:
+  completionMode: Indexed
+  completions: 4
+  parallelism: 2
+  backoffLimit: 1
+  activeDeadlineSeconds: 240
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: vacancy-pairs:lab
+          imagePullPolicy: Never
+          args: ["map", "--run-id", "lab-final"]
+          env:
+            - name: LAB_S3_ENDPOINT
+              value: http://rustfs.lab-data.svc.cluster.local:9000
+          envFrom:
+            - secretRef:
+                name: rustfs-credentials
+          resources:
+            requests:
+              cpu: 250m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 192Mi

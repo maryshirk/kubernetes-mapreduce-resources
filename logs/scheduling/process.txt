@@ -1,0 +1,12 @@
+$ colima ssh --profile kube-lab -- /usr/local/bin/k3s --version
+k3s version v1.35.0+k3s1 (a6c6cd15)
+go version go1.25.5
+
+$ colima ssh --profile kube-lab -- sudo systemctl is-active k3s
+failed
+
+$ colima ssh --profile kube-lab -- sudo systemctl is-active docker
+active
+
+$ kubectl get nodes -o name
+node/colima-kube-lab

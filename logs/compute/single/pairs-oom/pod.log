@@ -1,0 +1,1 @@
+{"event":"start","mode":"one","memory":{"process_peak_bytes":21450752,"cgroup_peak_bytes":12656640,"cgroup_limit_bytes":20971520,"cgroup_peak_file":"/sys/fs/cgroup/memory.peak"}}

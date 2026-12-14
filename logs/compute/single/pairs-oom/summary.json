@@ -1,0 +1,13 @@
+{
+  "name": "pairs-oom",
+  "pod": "pairs-oom-ptg64",
+  "request": "16Mi",
+  "limit": "20Mi",
+  "terminated": {
+    "containerID": "docker://d085f1f7c08c76ad6c2a172f15266c2b2f83b73fc0b51035d649b8d755039ae4",
+    "exitCode": 137,
+    "finishedAt": "2026-12-14T00:47:46Z",
+    "reason": "OOMKilled",
+    "startedAt": "2026-12-14T00:47:41Z"
+  }
+}

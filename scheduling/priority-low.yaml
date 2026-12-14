@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: priority-low
+  namespace: lab-priority
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      priorityClassName: lab-low
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: task
+          image: busybox:1.37.0
+          command: ["sh", "-c", "sleep 600"]
+          resources:
+            requests:
+              cpu: "3"
+              memory: 32Mi
+            limits:
+              cpu: "3"
+              memory: 32Mi

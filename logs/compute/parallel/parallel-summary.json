@@ -1,0 +1,219 @@
+{
+  "run_id": "lab-final",
+  "map": [
+    {
+      "event": "result",
+      "mode": "map",
+      "elapsed_s": 0.926,
+      "memory": {
+        "process_peak_bytes": 61849600,
+        "cgroup_peak_bytes": 53465088,
+        "cgroup_limit_bytes": 201326592,
+        "cgroup_peak_file": "/sys/fs/cgroup/memory.peak"
+      },
+      "index": 0,
+      "input": "parts/part-0.csv",
+      "output": "results/lab-final/partial-0.json.gz",
+      "pairs": 17189,
+      "payload_bytes": 112424,
+      "rows": 57347,
+      "matched": 2006,
+      "sha256": "12ad692cb1f6daedf00dc8fabac7e9c009c205ab1f10e6a2564ab19311cbf842",
+      "bytes": 13555051,
+      "pod": "pairs-map-0-6jwcr",
+      "started_at": "2026-12-14T00:49:04Z",
+      "finished_at": "2026-12-14T00:49:05Z"
+    },
+    {
+      "event": "result",
+      "mode": "map",
+      "elapsed_s": 0.879,
+      "memory": {
+        "process_peak_bytes": 59748352,
+        "cgroup_peak_bytes": 51433472,
+        "cgroup_limit_bytes": 201326592,
+        "cgroup_peak_file": "/sys/fs/cgroup/memory.peak"
+      },
+      "index": 1,
+      "input": "parts/part-1.csv",
+      "output": "results/lab-final/partial-1.json.gz",
+      "pairs": 15787,
+      "payload_bytes": 103342,
+      "rows": 57347,
+      "matched": 1972,
+      "sha256": "eb126fdc0b00fb69d72bd7275375a72c1a85b401278bdc5941e652a1b3eb1f1f",
+      "bytes": 13597408,
+      "pod": "pairs-map-1-n8rxh",
+      "started_at": "2026-12-14T00:49:04Z",
+      "finished_at": "2026-12-14T00:49:05Z"
+    },
+    {
+      "event": "result",
+      "mode": "map",
+      "elapsed_s": 0.754,
+      "memory": {
+        "process_peak_bytes": 60805120,
+        "cgroup_peak_bytes": 52228096,
+        "cgroup_limit_bytes": 201326592,
+        "cgroup_peak_file": "/sys/fs/cgroup/memory.peak"
+      },
+      "index": 2,
+      "input": "parts/part-2.csv",
+      "output": "results/lab-final/partial-2.json.gz",
+      "pairs": 15361,
+      "payload_bytes": 100969,
+      "rows": 57347,
+      "matched": 1987,
+      "sha256": "e434d8b4c1c650df08e9c38752d0e5f24212a3d8c66b89762427ce013cf8ddc7",
+      "bytes": 13567680,
+      "pod": "pairs-map-2-pp9hw",
+      "started_at": "2026-12-14T00:49:08Z",
+      "finished_at": "2026-12-14T00:49:09Z"
+    },
+    {
+      "event": "result",
+      "mode": "map",
+      "elapsed_s": 0.771,
+      "memory": {
+        "process_peak_bytes": 60805120,
+        "cgroup_peak_bytes": 52133888,
+        "cgroup_limit_bytes": 201326592,
+        "cgroup_peak_file": "/sys/fs/cgroup/memory.peak"
+      },
+      "index": 3,
+      "input": "parts/part-3.csv",
+      "output": "results/lab-final/partial-3.json.gz",
+      "pairs": 15402,
+      "payload_bytes": 98691,
+      "rows": 57347,
+      "matched": 2028,
+      "sha256": "7989a7c320f0e87ae197bc447ccc10e7217106bc72d8e7ae1629e5585150a7f1",
+      "bytes": 13527471,
+      "pod": "pairs-map-3-6mqfd",
+      "started_at": "2026-12-14T00:49:08Z",
+      "finished_at": "2026-12-14T00:49:09Z"
+    }
+  ],
+  "reduce": {
+    "event": "result",
+    "mode": "reduce",
+    "elapsed_s": 0.54,
+    "memory": {
+      "process_peak_bytes": 90787840,
+      "cgroup_peak_bytes": 82190336,
+      "cgroup_limit_bytes": 268435456,
+      "cgroup_peak_file": "/sys/fs/cgroup/memory.peak"
+    },
+    "rows": 229388,
+    "matched": 7993,
+    "pairs": 34529,
+    "occurrences": 184684,
+    "canonical_sha256": "40aec7010f1eed32420316100001be7d9b695ccaa0558d746075ff1b2636f106",
+    "top10": [
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "spring framework"
+        ],
+        "frequency": 2052,
+        "salary_count": 309,
+        "median_salary_rub": 215000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "postgresql"
+        ],
+        "frequency": 1914,
+        "salary_count": 343,
+        "median_salary_rub": 200000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "sql"
+        ],
+        "frequency": 1600,
+        "salary_count": 353,
+        "median_salary_rub": 175000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "git",
+          "java"
+        ],
+        "frequency": 1431,
+        "salary_count": 356,
+        "median_salary_rub": 185000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "postgresql",
+          "spring framework"
+        ],
+        "frequency": 1154,
+        "salary_count": 189,
+        "median_salary_rub": 200000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "kotlin"
+        ],
+        "frequency": 1133,
+        "salary_count": 251,
+        "median_salary_rub": 200000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "spring boot"
+        ],
+        "frequency": 985,
+        "salary_count": 185,
+        "median_salary_rub": 230000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "kafka"
+        ],
+        "frequency": 982,
+        "salary_count": 126,
+        "median_salary_rub": 250000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "docker",
+          "java"
+        ],
+        "frequency": 765,
+        "salary_count": 156,
+        "median_salary_rub": 240000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "ооп"
+        ],
+        "frequency": 713,
+        "salary_count": 119,
+        "median_salary_rub": 130000.0
+      }
+    ],
+    "matches_hw3": true,
+    "pod": "pairs-reduce-5ztld",
+    "started_at": "2026-12-14T00:49:13Z",
+    "finished_at": "2026-12-14T00:49:14Z"
+  }
+}

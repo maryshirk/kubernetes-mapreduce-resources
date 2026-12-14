@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setmonofont{cmuntt.otf}[BoldFont=cmuntb.otf]
+\usepackage[russian]{babel}
+\usepackage[hmargin=23mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,array,booktabs,tabularx,graphicx,fancyvrb,caption,hyperref}
+\hypersetup{hidelinks,pdftitle={Менеджеры ресурсов YARN и Mesos: эксперименты с Kubernetes},pdfauthor={Ширкунова Мария Михайловна}}
+\captionsetup{font=small,labelfont=bf}
+\DefineVerbatimEnvironment{terminal}{Verbatim}{fontsize=\footnotesize,frame=single,framesep=2mm}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.03}
+\emergencystretch=3em
+\pagestyle{plain}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+Университет ИТМО\par
+\vspace{3.4cm}
+{\Large Отчёт по домашнему заданию\par}
+\vspace{0.6cm}
+{\LARGE\bfseries Менеджеры ресурсов YARN и Mesos\par}
+\vspace{0.7cm}
+{\large Планирование и ограничение ресурсов в Kubernetes\par}
+\vspace{0.7cm}
+Вариант 3 «Программист, разработчик на Java»\par
+\vspace{2.2cm}
+\begin{flushright}
+Выполнила Ширкунова Мария Михайловна\\
+Группа J3311\\
+ИСУ 468094
+\end{flushright}
+\vfill Санкт-Петербург\\2026
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section{Исходные данные и кластер}
+Расчёт использует тот же CSV из темы MapReduce. В файле 229\,388 записей и 847\,619\,384 байта. Фильтр варианта~3 выбирает вакансии категории «Программист, разработчик» с отдельным словом Java в названии или навыком \texttt{java}. Повторные навыки устраняются внутри вакансии, а каждый набор из двух различных навыков учитывается один раз. В ДЗ~№~3 такой фильтр дал 7\,993 вакансии, 34\,529 уникальных пар и 184\,684 вхождения.
+
+Кластер запущен на macOS в отдельной виртуальной машине Colima с Ubuntu ARM64. Один узел \texttt{colima-kube-lab} выполняет и системные компоненты, и задания. На узле доступно 4 CPU и 6\,052\,124 КиБ памяти. Kubernetes версии \texttt{v1.35.0+k3s1} запускает контейнеры через \texttt{cri-dockerd} и Docker Engine 29.5.2.
+
+Образ \texttt{vacancy-pairs:lab} (\texttt{48c6d5dac871}) собран из \texttt{compute/Dockerfile}. В образ включены код обработки, конфигурация варианта и контрольные числа. Исходный CSV передаётся при запуске. Состояние узла проверено командой \texttt{kubectl get nodes}. Эксперименты проведены 14~декабря 2026~года.
+
+\section{Заявки и пределы памяти}
+\texttt{requests.cpu} и \texttt{requests.memory} входят в проверку размещения на узле. \texttt{limits.cpu} ограничивает процессорное время контейнера, а \texttt{limits.memory} задаёт верхнюю границу памяти для cgroup. При превышении границы Linux может завершить процесс. В опыте статус \texttt{OOMKilled} и код выхода наблюдаются в \texttt{state.terminated} контейнера. \href{https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/}{Документация Kubernetes}.
+
+Один и тот же образ \texttt{vacancy-pairs:lab} обрабатывает исходный файл во всех трёх запусках. CSV смонтирован из локальной виртуальной машины только на чтение. В каждом задании заявка CPU равна 250~m, лимит равен одному CPU. Задания имеют \texttt{restartPolicy: Never} и \texttt{backoffLimit: 0}.
+
+\begin{table}[h!]\centering\small
+\caption{Три прогона одного расчёта. Память в МиБ.}
+\begin{tabularx}{\linewidth}{@{}Xrrrl@{}}
+\toprule
+Job & Заявка & Лимит & Пик cgroup & Статус\\
+\midrule
+\texttt{pairs-oom} & 16 & 20 & -- & \texttt{OOMKilled} (137)\\
+\texttt{pairs-measure} & 64 & 1536 & 846,03 & \texttt{Completed}\\
+\texttt{pairs-tuned} & 64 & 1072 & 846,02 & \texttt{Completed}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{terminal}
+$ kubectl -n lab-data describe pod pairs-oom-ptg64
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+\end{terminal}
+
+При лимите 20~МиБ контейнер завершился с \texttt{OOMKilled}. При лимите 1536~МиБ измерен пик \texttt{memory.peak} в 887\,123\,968 байт (846,03~МиБ). Пик RSS самого процесса составил 44,41~МиБ. Лимит связан с cgroup, поэтому для подбора взят её пик. В этот счётчик может входить файловый кэш, поэтому он зависит от состояния системы между запусками. К измеренному пику добавлен больший из двух резервов, 25\% или 16~МиБ, с округлением вверх до 16~МиБ. Полученный лимит 1072~МиБ проверен повторным запуском, который закончил расчёт за 5,20~с.
+
+\clearpage
+\section{RustFS внутри кластера и параллельный расчёт}
+RustFS развёрнут в пространстве имён \texttt{lab-data} как \texttt{Deployment} с одной репликой. Для хранилища выделен PVC на 6~ГиБ класса \texttt{local-path}. Четыре каталога на этом томе образуют набор RustFS с чётностью EC:2. При отказе единственного узла все каталоги становятся недоступны. Приложение обращается к RustFS по внутреннему Service на порту 9000. Доступ приложению передаётся через \texttt{Secret}.
+
+Исходный RustFS из ДЗ~№~2 передал CSV объёмом 847\,619\,384 байта и 1\,000 JSON-объектов суммарным объёмом 5\,437\,070 байт. Ключи объектов в бакете \texttt{it-vacancies} сохранены. Рабочая копия CSV и четыре подготовленные части размещены в бакете \texttt{hh-lake}. Для всех перенесённых объектов сверены размеры и SHA-256 по содержимому после чтения.
+\begin{terminal}
+deployment.apps/rustfs              1/1
+persistentvolumeclaim/rustfs-data   Bound   6Gi   local-path
+service/rustfs                      ClusterIP    9000/TCP
+GET /health/ready: HTTP 200
+\end{terminal}
+
+CSV разобран через \texttt{csv.DictReader}. Парсер учитывает кавычки и переводы строк внутри полей. Записи распределены по четырём частям циклически. В частях оставлены девять полей, нужных фильтру, подсчёту навыков и медиан. Полный исходный CSV хранится отдельно. Каждая часть содержит 57\,347 записей. Суммарный размер четырёх частей составляет 54\,247\,610 байт.
+
+\texttt{Indexed Job} создаёт четыре задачи с индексами 0--3 и разрешает выполнять две одновременно. Процесс берёт индекс из \texttt{JOB\_COMPLETION\_INDEX}. Он скачивает соответствующую часть CSV через Service RustFS, проверяет размер и хеш части, а затем пишет промежуточный результат по ключу с этим индексом. Повторный запуск индекса заменяет его объект. Контроллер \texttt{Job} учитывает завершённые индексы. \href{https://kubernetes.io/docs/concepts/workloads/controllers/job/}{Indexed Jobs}.
+
+По отметкам Kubernetes индексы 0 и 1 выполнялись одновременно с 03:49:04 до 03:49:05, индексы 2 и 3 — с 03:49:08 до 03:49:09 по Москве. Первый запуск выполнен до готовности CoreDNS и завершился ошибкой разрешения имени сервиса. После готовности DNS задание запущено снова. Журналы обеих попыток сохранены.
+
+После завершения всех частей отдельный \texttt{Job} читает четыре частичных результата. Он проверяет общий манифест и наличие всех индексов, суммирует частоты и объединяет зарплатные наблюдения. Медиана считается один раз по объединённому набору зарплат данной пары. Итоговый топ-10 сохранён в S3 и в журнале задания.
+
+\begin{table}[h!]\centering\small
+\caption{Фактические результаты обработки четырёх индексов.}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Индекс & Строк CSV & Вакансий Java & Время процесса, с\\
+\midrule
+0 & 57347 & 2006 & 0,93 \\
+1 & 57347 & 1972 & 0,88 \\
+2 & 57347 & 1987 & 0,75 \\
+3 & 57347 & 2028 & 0,77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Сверка с ДЗ № 3}
+Сравнение выполнено по глобальному срезу пар из ДЗ~№~3. Для полной сверки строки отсортированы по навыкам и представлены одинаковым компактным JSON. В каждой строке проверены навыки, частота, число зарплатных наблюдений и медиана. В таблице приведены частоты из обоих расчётов, а также совпавшие числа зарплатных наблюдений и медианы.
+
+Общий результат содержит 34\,529 уникальных пар, 184\,684 вхождения и 7\,993 выбранные вакансии. Хеш канонического массива строк совпадает с ДЗ~№~3.
+\begin{terminal}
+40aec7010f1eed32420316100001be7d9b695ccaa0558d746075ff1b2636f106
+\end{terminal}
+
+Оба Job завершились. Итоговый объект сохранён в RustFS.
+\begin{terminal}
+job.batch/pairs-map condition met
+job.batch/pairs-reduce condition met
+s3://hh-lake/results/lab-final/top10.json
+\end{terminal}
+
+\begin{table}[h!]\centering\small
+\caption{Топ-10 глобальных пар по частоте. При равной частоте учитывается порядок названий.}
+\begin{tabularx}{\linewidth}{@{}rXrrrr@{}}
+\toprule
+№ & Пара навыков & ДЗ № 3 & Kubernetes & Зарплат & Медиана, руб. \\
+\midrule
+1 & java + spring framework & 2\,052 & 2\,052 & 309 & 215\,000 \\
+2 & java + postgresql & 1\,914 & 1\,914 & 343 & 200\,000 \\
+3 & java + sql & 1\,600 & 1\,600 & 353 & 175\,000 \\
+4 & git + java & 1\,431 & 1\,431 & 356 & 185\,000 \\
+5 & postgresql + spring framework & 1\,154 & 1\,154 & 189 & 200\,000 \\
+6 & java + kotlin & 1\,133 & 1\,133 & 251 & 200\,000 \\
+7 & java + spring boot & 985 & 985 & 185 & 230\,000 \\
+8 & java + kafka & 982 & 982 & 126 & 250\,000 \\
+9 & docker + java & 765 & 765 & 156 & 240\,000 \\
+10 & java + ооп & 713 & 713 & 119 & 130\,000 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Нехватка CPU, приоритеты и квота}
+\subsection{Ожидание CPU}
+Узел предоставляет 4~CPU. Первое задание \texttt{cpu-blocker} имеет заявку 3~CPU, второе \texttt{cpu-waiter} запрашивает 2~CPU. Их суммарная заявка превышает ёмкость узла. Ожидающий Pod получил статус \texttt{Pending} и событие \texttt{FailedScheduling}. Планировщик сравнивает заявки с доступными ресурсами, поэтому этот эффект сохраняется, пока запущенный блокировщик простаивает в \texttt{sleep}. После удаления блокирующего Job ожидающий Pod был размещён и завершил работу.
+\begin{terminal}
+cpu-waiter-zqjsr   Pending
+FailedScheduling   0/1 nodes are available: 1 Insufficient cpu.
+$ kubectl -n lab-cpu-wait delete job cpu-blocker
+job.batch "cpu-blocker" deleted from lab-cpu-wait namespace
+job.batch/cpu-waiter condition met
+cpu-waiter-zqjsr   Completed
+\end{terminal}
+
+\subsection{Вытеснение по приоритету}
+Задание \texttt{priority-low} заняло 3~CPU с классом \texttt{lab-low} (приоритет $-20$). Для \texttt{priority-high} с заявкой 2~CPU и классом \texttt{lab-high} (приоритет $-10$) свободных CPU не хватило. Политика \texttt{PreemptLowerPriority} позволила вытеснить низкоприоритетный Pod. Планировщик затем назначил высокий Pod на тот же узел, где тот завершился. Оба класса имеют приоритет ниже 0, чтобы исключить вытеснение рабочих Pod со стандартным приоритетом.
+\begin{terminal}
+FailedScheduling      pod/priority-high-xd6fr   Insufficient cpu
+Preempted             pod/priority-low-k8l4d
+Killing               pod/priority-low-k8l4d
+Scheduled             pod/priority-high-xd6fr
+BackoffLimitExceeded  job/priority-low
+Completed             job/priority-high
+\end{terminal}
+
+\subsection{Квота пространства имён}
+В \texttt{lab-quota} ResourceQuota разрешает суммарно 600~m CPU и 96~МиБ памяти как для заявок, так и для лимитов. Первый Pod занял 400~m и 32~МиБ. Второй Job с такими же значениями был создан. Его контроллер получил \texttt{FailedCreate}, поскольку два Pod потребовали бы 800~m при квоте 600~m. После удаления первого Job контроллер смог создать второй Pod, и тот завершился.
+\begin{terminal}
+requests.cpu     400m  600m   # Used, Hard
+requests.memory  32Mi  96Mi
+FailedCreate     exceeded quota: cpu-budget
+job.batch/quota-second condition met
+\end{terminal}
+
+\clearpage
+\section{Соответствия между Kubernetes, YARN и Mesos}
+\subsection{Кто принимает решение и что запускается?}
+В Kubernetes стандартный планировщик фильтрует узлы по заявкам и ограничениям Pod, оценивает подходящие узлы и назначает Pod узлу. На выбранном узле kubelet запускает контейнеры через среду исполнения. Контроллер \texttt{Job} отслеживает завершение и создаёт Pod для работы, в том числе по индексам. В YARN ResourceManager распределяет ресурсы, NodeManager на узле запускает выделенные containers, а отдельный ApplicationMaster запрашивает их и управляет задачами приложения. Поэтому роли ResourceManager распределены между компонентами control plane Kubernetes, а прикладное управление задачами ближе к контроллеру и программе, запускающей Job. \href{https://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/YARN.html}{Архитектура YARN}.
+
+Mesos разделяет планирование на два уровня. Master предлагает свободные ресурсы агентов фреймворкам. Планировщик фреймворка может принять предложение и передать описание задач. Executor запускает задачи у агента. Стандартный Kubernetes Scheduler сам выбирает узел для уже описанного Pod. Разработка Mesos в Apache завершена. \href{https://mesos.apache.org/documentation/latest/architecture/}{Архитектура Mesos} и \href{https://attic.apache.org/projects/mesos.html}{Apache Attic}.
+
+\begin{table}[h!]\centering\small
+\caption{Близкие роли и механизмы}
+\begin{tabularx}{\linewidth}{@{}l*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Вопрос & Kubernetes & YARN & Mesos\\
+\midrule
+Ресурсы & Requests и limits контейнера, размещение Pod & Память и vcores запрашиваемого YARN container & CPU и память в предложениях ресурсов от master\\
+Узел & kubelet и среда исполнения контейнеров & NodeManager & Agent и executor\\
+Работа & Job и выполняющие её Pod & ApplicationMaster и контейнеры приложения & Framework scheduler и tasks\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Как делятся ресурсы и что происходит при конкуренции?}
+\texttt{Namespace} группирует объекты и служит областью применения правил. \texttt{ResourceQuota} ограничивает суммарные заявки, лимиты или число объектов в этой области. Квота применяется на admission и сама по себе не резервирует ресурсы узла. \texttt{PriorityClass} влияет на порядок размещения, а вытеснение освобождает место у Pod с более низким приоритетом, если после этого высокий Pod можно разместить. \href{https://kubernetes.io/docs/concepts/policy/resource-quotas/}{ResourceQuota} и \href{https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/}{Приоритет и вытеснение}.
+
+Очередь CapacityScheduler в YARN имеет гарантируемую ёмкость и может заимствовать свободные ресурсы. Настраиваемая политика вытеснения возвращает ресурсы очередей, превысивших долю, когда они нужны очередям ниже своей доли. Квота Mesos относится к роли и ограничивает выделение ресурсов через предложения. Она учитывает выделенные и зарезервированные ресурсы. В обоих случаях область учёта задаётся настройкой кластера, а у \texttt{ResourceQuota} областью служит namespace. \href{https://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/CapacityScheduler.html}{CapacityScheduler} и \href{https://mesos.apache.org/documentation/latest/quota/}{Квоты Mesos}.
+
+\section{Вывод}
+Лимит памяти действует на запущенный контейнер, заявка CPU управляет его размещением, а квота проверяется при создании Pod. Вытеснение освободило ресурсы для более приоритетной задачи. Один расчёт по исходному CSV и расчёт по четырём частям из RustFS дали те же пары, что ДЗ~№~3.
+
+Код, Dockerfile, манифесты, топ-10 и текстовые журналы доступны на GitHub.\\
+\url{https://github.com/maryshirk/kubernetes-mapreduce-resources}
+\end{document}

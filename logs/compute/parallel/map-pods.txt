@@ -1,0 +1,5 @@
+NAME                READY   STATUS      RESTARTS   AGE   IP           NODE              NOMINATED NODE   READINESS GATES
+pairs-map-0-6jwcr   0/1     Completed   0          8s    10.42.0.17   colima-kube-lab   <none>           <none>
+pairs-map-1-n8rxh   0/1     Completed   0          8s    10.42.0.16   colima-kube-lab   <none>           <none>
+pairs-map-2-pp9hw   0/1     Completed   0          4s    10.42.0.19   colima-kube-lab   <none>           <none>
+pairs-map-3-6mqfd   0/1     Completed   0          4s    10.42.0.18   colima-kube-lab   <none>           <none>

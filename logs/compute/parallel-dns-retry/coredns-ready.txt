@@ -1,0 +1,2 @@
+NAME                       READY   STATUS    RESTARTS   AGE   IP          NODE              NOMINATED NODE   READINESS GATES
+coredns-54bf7cdff9-s64tc   1/1     Running   0          99s   10.42.0.3   colima-kube-lab   <none>           <none>

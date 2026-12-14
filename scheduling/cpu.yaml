@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cpu-blocker
+  namespace: lab-cpu-wait
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: idle
+          image: busybox:1.37.0
+          command: ["sh", "-c", "sleep 600"]
+          resources:
+            requests:
+              cpu: "3"
+              memory: 32Mi
+            limits:
+              cpu: "3"
+              memory: 32Mi

@@ -1,0 +1,55 @@
+Name:                     pairs-map
+Namespace:                lab-data
+Selector:                 batch.kubernetes.io/controller-uid=c6c5aca4-cd4e-4605-a8a1-62e28c5524f3
+Labels:                   batch.kubernetes.io/controller-uid=c6c5aca4-cd4e-4605-a8a1-62e28c5524f3
+                          batch.kubernetes.io/job-name=pairs-map
+                          controller-uid=c6c5aca4-cd4e-4605-a8a1-62e28c5524f3
+                          job-name=pairs-map
+Annotations:              <none>
+Parallelism:              2
+Completions:              4
+Completion Mode:          Indexed
+Suspend:                  false
+Backoff Limit:            1
+Start Time:               Mon, 14 Dec 2026 03:49:04 +0300
+Completed At:             Mon, 14 Dec 2026 03:49:12 +0300
+Duration:                 8s
+Active Deadline Seconds:  240s
+Pods Statuses:            0 Active (0 Ready) / 4 Succeeded / 0 Failed
+Completed Indexes:        0-3
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=c6c5aca4-cd4e-4605-a8a1-62e28c5524f3
+           batch.kubernetes.io/job-name=pairs-map
+           controller-uid=c6c5aca4-cd4e-4605-a8a1-62e28c5524f3
+           job-name=pairs-map
+  Containers:
+   pairs:
+    Image:      vacancy-pairs:lab
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      map
+      --run-id
+      lab-final
+    Limits:
+      cpu:     1
+      memory:  192Mi
+    Requests:
+      cpu:     250m
+      memory:  64Mi
+    Environment Variables from:
+      rustfs-credentials  Secret  Optional: false
+    Environment:
+      LAB_S3_ENDPOINT:  http://rustfs.lab-data.svc.cluster.local:9000
+    Mounts:             <none>
+  Volumes:              <none>
+  Node-Selectors:       <none>
+  Tolerations:          <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: pairs-map-0-6jwcr
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: pairs-map-1-n8rxh
+  Normal  SuccessfulCreate  4s    job-controller  Created pod: pairs-map-2-pp9hw
+  Normal  SuccessfulCreate  4s    job-controller  Created pod: pairs-map-3-6mqfd
+  Normal  Completed         0s    job-controller  Job completed

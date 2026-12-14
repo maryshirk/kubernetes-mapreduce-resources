@@ -1,0 +1,35 @@
+{
+  "source_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+  "source_bytes": 847619384,
+  "source_rows": 229388,
+  "parts": [
+    {
+      "index": 0,
+      "key": "parts/part-0.csv",
+      "rows": 57347,
+      "bytes": 13555051,
+      "sha256": "12ad692cb1f6daedf00dc8fabac7e9c009c205ab1f10e6a2564ab19311cbf842"
+    },
+    {
+      "index": 1,
+      "key": "parts/part-1.csv",
+      "rows": 57347,
+      "bytes": 13597408,
+      "sha256": "eb126fdc0b00fb69d72bd7275375a72c1a85b401278bdc5941e652a1b3eb1f1f"
+    },
+    {
+      "index": 2,
+      "key": "parts/part-2.csv",
+      "rows": 57347,
+      "bytes": 13567680,
+      "sha256": "e434d8b4c1c650df08e9c38752d0e5f24212a3d8c66b89762427ce013cf8ddc7"
+    },
+    {
+      "index": 3,
+      "key": "parts/part-3.csv",
+      "rows": 57347,
+      "bytes": 13527471,
+      "sha256": "7989a7c320f0e87ae197bc447ccc10e7217106bc72d8e7ae1629e5585150a7f1"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"bucket": "hh-lake", "key": "raw/it_vacancies_2024.csv", "bytes": 847619384, "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65"}
+{"bucket": "hh-lake", "key": "parts/part-0.csv", "bytes": 13555051, "sha256": "12ad692cb1f6daedf00dc8fabac7e9c009c205ab1f10e6a2564ab19311cbf842", "rows": 57347, "index": 0}
+{"bucket": "hh-lake", "key": "parts/part-1.csv", "bytes": 13597408, "sha256": "eb126fdc0b00fb69d72bd7275375a72c1a85b401278bdc5941e652a1b3eb1f1f", "rows": 57347, "index": 1}
+{"bucket": "hh-lake", "key": "parts/part-2.csv", "bytes": 13567680, "sha256": "e434d8b4c1c650df08e9c38752d0e5f24212a3d8c66b89762427ce013cf8ddc7", "rows": 57347, "index": 2}
+{"bucket": "hh-lake", "key": "parts/part-3.csv", "bytes": 13527471, "sha256": "7989a7c320f0e87ae197bc447ccc10e7217106bc72d8e7ae1629e5585150a7f1", "rows": 57347, "index": 3}
+{"event": "CALC_INPUTS_READY", "csv": {"bucket": "hh-lake", "key": "raw/it_vacancies_2024.csv", "bytes": 847619384, "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65"}, "manifest": {"bucket": "hh-lake", "key": "parts/manifest.json", "bytes": 933, "sha256": "220f7e2afcdcaeeea94cd1497c4f2dc4aa90b5294c6dcc823dca31eedddf32fa"}}
+{"bucket": "it-vacancies", "key": "it_vacancies_2024.csv", "bytes": 847619384, "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65"}
+{"bucket": "it-vacancies", "prefix": "json/", "verified": 1000, "payload_bytes": 5437070, "key_file_checksums_sha256": "daa77dbb7e3ae2e961585aa5b5f3b41333515642d5acd37a5266cf825adebd88"}

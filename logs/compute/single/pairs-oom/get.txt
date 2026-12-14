@@ -1,0 +1,2 @@
+NAME              READY   STATUS      RESTARTS   AGE   IP          NODE              NOMINATED NODE   READINESS GATES
+pairs-oom-ptg64   0/1     OOMKilled   0          6s    10.42.0.5   colima-kube-lab   <none>           <none>

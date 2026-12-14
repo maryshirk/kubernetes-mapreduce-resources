@@ -1,0 +1,134 @@
+{
+  "name": "pairs-tuned",
+  "pod": "pairs-tuned-7628z",
+  "request": "64Mi",
+  "limit": "1072Mi",
+  "terminated": {
+    "containerID": "docker://ea1701485a1ea0a92640ec5778e7337c2bdab93832dacd7b6fe2724fc94cf0fb",
+    "exitCode": 0,
+    "finishedAt": "2026-12-14T00:48:11Z",
+    "reason": "Completed",
+    "startedAt": "2026-12-14T00:48:05Z"
+  },
+  "result": {
+    "event": "result",
+    "mode": "one",
+    "elapsed_s": 5.203,
+    "memory": {
+      "process_peak_bytes": 46522368,
+      "cgroup_peak_bytes": 887115776,
+      "cgroup_limit_bytes": 1124073472,
+      "cgroup_peak_file": "/sys/fs/cgroup/memory.peak"
+    },
+    "rows": 229388,
+    "matched": 7993,
+    "pairs": 34529,
+    "occurrences": 184684,
+    "canonical_sha256": "40aec7010f1eed32420316100001be7d9b695ccaa0558d746075ff1b2636f106",
+    "top10": [
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "spring framework"
+        ],
+        "frequency": 2052,
+        "salary_count": 309,
+        "median_salary_rub": 215000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "postgresql"
+        ],
+        "frequency": 1914,
+        "salary_count": 343,
+        "median_salary_rub": 200000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "sql"
+        ],
+        "frequency": 1600,
+        "salary_count": 353,
+        "median_salary_rub": 175000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "git",
+          "java"
+        ],
+        "frequency": 1431,
+        "salary_count": 356,
+        "median_salary_rub": 185000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "postgresql",
+          "spring framework"
+        ],
+        "frequency": 1154,
+        "salary_count": 189,
+        "median_salary_rub": 200000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "kotlin"
+        ],
+        "frequency": 1133,
+        "salary_count": 251,
+        "median_salary_rub": 200000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "spring boot"
+        ],
+        "frequency": 985,
+        "salary_count": 185,
+        "median_salary_rub": 230000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "kafka"
+        ],
+        "frequency": 982,
+        "salary_count": 126,
+        "median_salary_rub": 250000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "docker",
+          "java"
+        ],
+        "frequency": 765,
+        "salary_count": 156,
+        "median_salary_rub": 240000.0
+      },
+      {
+        "region": "__ALL__",
+        "skills": [
+          "java",
+          "ооп"
+        ],
+        "frequency": 713,
+        "salary_count": 119,
+        "median_salary_rub": 130000.0
+      }
+    ],
+    "matches_hw3": true,
+    "source_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+    "source_bytes": 847619384
+  }
+}

@@ -1,0 +1,73 @@
+Name:             pairs-oom-ptg64
+Namespace:        lab-data
+Priority:         0
+Service Account:  default
+Node:             colima-kube-lab/192.168.5.1
+Start Time:       Mon, 14 Dec 2026 03:47:41 +0300
+Labels:           batch.kubernetes.io/controller-uid=4bb7faf7-6f3f-4b9e-9587-e00ad3a2477a
+                  batch.kubernetes.io/job-name=pairs-oom
+                  controller-uid=4bb7faf7-6f3f-4b9e-9587-e00ad3a2477a
+                  job-name=pairs-oom
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.5
+IPs:
+  IP:           10.42.0.5
+Controlled By:  Job/pairs-oom
+Containers:
+  pairs:
+    Container ID:  docker://d085f1f7c08c76ad6c2a172f15266c2b2f83b73fc0b51035d649b8d755039ae4
+    Image:         vacancy-pairs:lab
+    Image ID:      docker-pullable://vacancy-pairs@sha256:48c6d5dac871c77eed9562df36c2305e22400b9b7b6d95996ca02e325963e051
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      one
+      --csv
+      /input.csv
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Mon, 14 Dec 2026 03:47:41 +0300
+      Finished:     Mon, 14 Dec 2026 03:47:46 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  20Mi
+    Requests:
+      cpu:        250m
+      memory:     16Mi
+    Environment:  <none>
+    Mounts:
+      /input.csv from input (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-rt27l (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       False
+  ContainersReady             False
+  PodScheduled                True
+Volumes:
+  input:
+    Type:          HostPath (bare host directory volume)
+    Path:          ${CSV_HOST_PATH}
+    HostPathType:  File
+  kube-api-access-rt27l:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  6s    default-scheduler  Successfully assigned lab-data/pairs-oom-ptg64 to colima-kube-lab
+  Normal  Pulled     6s    kubelet            spec.containers{pairs}: Container image "vacancy-pairs:lab" already present on machine and can be accessed by the pod
+  Normal  Created    6s    kubelet            spec.containers{pairs}: Container created
+  Normal  Started    6s    kubelet            spec.containers{pairs}: Container started

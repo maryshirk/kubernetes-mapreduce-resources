@@ -1,0 +1,2 @@
+NAME                READY   STATUS      RESTARTS   AGE   IP          NODE              NOMINATED NODE   READINESS GATES
+pairs-tuned-7628z   0/1     Completed   0          17s   10.42.0.7   colima-kube-lab   <none>           <none>

@@ -1,0 +1,80 @@
+$ docker build -t vacancy-pairs:lab compute
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon   34.3kB
+
+Step 1/8 : FROM python:3.12-slim-bookworm
+3.12-slim-bookworm: Pulling from library/python
+7f1aa0b5c351: Pulling fs layer
+0b59b11107a0: Pulling fs layer
+d141e1bd6e27: Pulling fs layer
+26e3e88d5ee2: Pulling fs layer
+12fbd90f70e1: Download complete
+0b59b11107a0: Download complete
+d141e1bd6e27: Download complete
+f92b50294770: Download complete
+26e3e88d5ee2: Download complete
+7f1aa0b5c351: Download complete
+7f1aa0b5c351: Pull complete
+d141e1bd6e27: Pull complete
+0b59b11107a0: Pull complete
+26e3e88d5ee2: Pull complete
+Digest: sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+Status: Downloaded newer image for python:3.12-slim-bookworm
+ ---> 44cf1793efa7
+Step 2/8 : ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ ---> Running in 84a0dc25788f
+ ---> Removed intermediate container 84a0dc25788f
+ ---> 7d1eb1fec0fa
+Step 3/8 : WORKDIR /app
+ ---> Running in 53687b976a8b
+ ---> Removed intermediate container 53687b976a8b
+ ---> 0e6c0677d7ba
+Step 4/8 : COPY requirements.txt ./
+ ---> 4018ba3d95be
+Step 5/8 : RUN python -m pip install --no-cache-dir -r requirements.txt
+ ---> Running in 0e5c0050b005
+Collecting boto3==1.43.114 (from -r requirements.txt (line 1))
+  Downloading boto3-1.43.114-py3-none-any.whl.metadata (6.6 kB)
+Collecting botocore<1.44.0,>=1.43.114 (from boto3==1.43.114->-r requirements.txt (line 1))
+  Downloading botocore-1.43.127-py3-none-any.whl.metadata (5.6 kB)
+Collecting jmespath<2.0.0,>=0.7.1 (from boto3==1.43.114->-r requirements.txt (line 1))
+  Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting s3transfer<0.20.0,>=0.19.0 (from boto3==1.43.114->-r requirements.txt (line 1))
+  Downloading s3transfer-0.19.3-py3-none-any.whl.metadata (1.7 kB)
+Collecting python-dateutil<3.0.0,>=2.1 (from botocore<1.44.0,>=1.43.114->boto3==1.43.114->-r requirements.txt (line 1))
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore<1.44.0,>=1.43.114->boto3==1.43.114->-r requirements.txt (line 1))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting six>=1.5 (from python-dateutil<3.0.0,>=2.1->botocore<1.44.0,>=1.43.114->boto3==1.43.114->-r requirements.txt (line 1))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Downloading boto3-1.43.114-py3-none-any.whl (140 kB)
+Downloading botocore-1.43.127-py3-none-any.whl (16.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.3/16.3 MB 4.2 MB/s eta 0:00:00
+Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+Downloading s3transfer-0.19.3-py3-none-any.whl (90 kB)
+Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Installing collected packages: urllib3, six, jmespath, python-dateutil, botocore, s3transfer, boto3
+Successfully installed boto3-1.43.114 botocore-1.43.127 jmespath-1.1.0 python-dateutil-2.9.0.post0 s3transfer-0.19.3 six-1.17.0 urllib3-2.8.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+ ---> Removed intermediate container 0e5c0050b005
+ ---> 825458680386
+Step 6/8 : COPY hw3.py pairs.py config.json reference.json ./
+ ---> da20e3b0f0ca
+Step 7/8 : USER 10001:10001
+ ---> Running in 5d9204c077ef
+ ---> Removed intermediate container 5d9204c077ef
+ ---> 7c1ffa0a8470
+Step 8/8 : ENTRYPOINT ["python", "/app/pairs.py"]
+ ---> Running in 0b2071611a0c
+ ---> Removed intermediate container 0b2071611a0c
+ ---> 48c6d5dac871
+Successfully built 48c6d5dac871
+Successfully tagged vacancy-pairs:lab

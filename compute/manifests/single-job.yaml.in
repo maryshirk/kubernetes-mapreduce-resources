@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${JOB_NAME}
+  namespace: lab-data
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 240
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pairs
+          image: vacancy-pairs:lab
+          imagePullPolicy: Never
+          args: ["one", "--csv", "/input.csv"]
+          resources:
+            requests:
+              cpu: 250m
+              memory: ${MEM_REQUEST}
+            limits:
+              cpu: "1"
+              memory: ${MEM_LIMIT}
+          volumeMounts:
+            - name: input
+              mountPath: /input.csv
+              readOnly: true
+      volumes:
+        - name: input
+          hostPath:
+            path: "${CSV_HOST_PATH}"
+            type: File

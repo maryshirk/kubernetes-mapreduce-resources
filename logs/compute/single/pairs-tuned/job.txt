@@ -1,0 +1,50 @@
+Name:                     pairs-tuned
+Namespace:                lab-data
+Selector:                 batch.kubernetes.io/controller-uid=faaefd16-b87e-48d1-b33c-d32b24817456
+Labels:                   batch.kubernetes.io/controller-uid=faaefd16-b87e-48d1-b33c-d32b24817456
+                          batch.kubernetes.io/job-name=pairs-tuned
+                          controller-uid=faaefd16-b87e-48d1-b33c-d32b24817456
+                          job-name=pairs-tuned
+Annotations:              <none>
+Parallelism:              1
+Completions:              1
+Completion Mode:          NonIndexed
+Suspend:                  false
+Backoff Limit:            0
+Start Time:               Mon, 14 Dec 2026 03:47:55 +0300
+Active Deadline Seconds:  240s
+Pods Statuses:            1 Active (1 Ready) / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=faaefd16-b87e-48d1-b33c-d32b24817456
+           batch.kubernetes.io/job-name=pairs-tuned
+           controller-uid=faaefd16-b87e-48d1-b33c-d32b24817456
+           job-name=pairs-tuned
+  Containers:
+   pairs:
+    Image:      vacancy-pairs:lab
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      one
+      --csv
+      /input.csv
+    Limits:
+      cpu:     1
+      memory:  1072Mi
+    Requests:
+      cpu:        250m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /input.csv from input (ro)
+  Volumes:
+   input:
+    Type:          HostPath (bare host directory volume)
+    Path:          ${CSV_HOST_PATH}
+    HostPathType:  File
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  17s   job-controller  Created pod: pairs-tuned-7628z

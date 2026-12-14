@@ -1,0 +1,73 @@
+Name:             pairs-measure-mhwc4
+Namespace:        lab-data
+Priority:         0
+Service Account:  default
+Node:             colima-kube-lab/192.168.5.1
+Start Time:       Mon, 14 Dec 2026 03:47:47 +0300
+Labels:           batch.kubernetes.io/controller-uid=38736aa7-b734-461b-af1e-0651795becf2
+                  batch.kubernetes.io/job-name=pairs-measure
+                  controller-uid=38736aa7-b734-461b-af1e-0651795becf2
+                  job-name=pairs-measure
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.6
+IPs:
+  IP:           10.42.0.6
+Controlled By:  Job/pairs-measure
+Containers:
+  pairs:
+    Container ID:  docker://9e2e290c5022e5d4ee8cd4617e0e6abfefda2d970dbabd74e13e52195751a762
+    Image:         vacancy-pairs:lab
+    Image ID:      docker-pullable://vacancy-pairs@sha256:48c6d5dac871c77eed9562df36c2305e22400b9b7b6d95996ca02e325963e051
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      one
+      --csv
+      /input.csv
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Mon, 14 Dec 2026 03:47:48 +0300
+      Finished:     Mon, 14 Dec 2026 03:47:53 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  1536Mi
+    Requests:
+      cpu:        250m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /input.csv from input (ro)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-pknkq (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       False
+  ContainersReady             False
+  PodScheduled                True
+Volumes:
+  input:
+    Type:          HostPath (bare host directory volume)
+    Path:          ${CSV_HOST_PATH}
+    HostPathType:  File
+  kube-api-access-pknkq:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  7s    default-scheduler  Successfully assigned lab-data/pairs-measure-mhwc4 to colima-kube-lab
+  Normal  Pulled     7s    kubelet            spec.containers{pairs}: Container image "vacancy-pairs:lab" already present on machine and can be accessed by the pod
+  Normal  Created    7s    kubelet            spec.containers{pairs}: Container created
+  Normal  Started    7s    kubelet            spec.containers{pairs}: Container started

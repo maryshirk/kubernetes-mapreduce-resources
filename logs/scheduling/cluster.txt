@@ -1,0 +1,51 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+
+$ uname -m
+arm64
+
+$ colima version
+colima version 0.10.3
+git commit: 00f6c297e92a82c04a4ab507db0a61435650d7e8
+
+$ kubectl version
+Client Version: v1.35.0
+Kustomize Version: v5.7.1
+Server Version: v1.35.0+k3s1
+
+$ kubectl config current-context
+default
+
+$ kubectl config view --minify -o jsonpath={.clusters[0].cluster.server}
+https://127.0.0.1:16443
+
+$ kubectl get --raw=/readyz
+ok
+
+$ kubectl get nodes -o wide
+NAME              STATUS   ROLES           AGE   VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
+colima-kube-lab   Ready    control-plane   83s   v1.35.0+k3s1   192.168.5.1   <none>        Ubuntu 24.04.4 LTS   6.8.0-117-generic   docker://29.5.2
+
+$ kubectl get storageclass
+NAME                   PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  81s
+
+$ kubectl -n kube-system get pods
+NAME                                      READY   STATUS    RESTARTS      AGE
+coredns-54bf7cdff9-s64tc                  0/1     Running   0             77s
+local-path-provisioner-69879d7dd7-5cbxt   1/1     Running   3 (65s ago)   77s
+metrics-server-77dbbf84b-2d8ht            1/1     Running   3 (61s ago)   77s
+
+$ lsof -nP -iTCP:16443 -sTCP:LISTEN
+COMMAND   PID         USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+ssh 43147 <local-user> 23u IPv4 0x9e8f6c1a381c2cb9 0t0 TCP 127.0.0.1:16443 (LISTEN)
+$ kubectl -n kube-system get pods
+NAME                                      READY   STATUS    RESTARTS      AGE
+coredns-54bf7cdff9-s64tc                  1/1     Running   0             107s
+local-path-provisioner-69879d7dd7-5cbxt   1/1     Running   3 (95s ago)   107s
+metrics-server-77dbbf84b-2d8ht            1/1     Running   3 (91s ago)   107s
+
+$ kubectl get --raw=/readyz
+ok

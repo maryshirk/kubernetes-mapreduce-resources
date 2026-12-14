@@ -1,0 +1,51 @@
+Name:                     pairs-map
+Namespace:                lab-data
+Selector:                 batch.kubernetes.io/controller-uid=e6f8b357-aab5-42d5-aa4f-8f44ae2dffd8
+Labels:                   batch.kubernetes.io/controller-uid=e6f8b357-aab5-42d5-aa4f-8f44ae2dffd8
+                          batch.kubernetes.io/job-name=pairs-map
+                          controller-uid=e6f8b357-aab5-42d5-aa4f-8f44ae2dffd8
+                          job-name=pairs-map
+Annotations:              <none>
+Parallelism:              2
+Completions:              4
+Completion Mode:          Indexed
+Suspend:                  false
+Backoff Limit:            1
+Start Time:               Mon, 14 Dec 2026 03:48:38 +0300
+Active Deadline Seconds:  240s
+Pods Statuses:            0 Active (0 Ready) / 0 Succeeded / 2 Failed
+Completed Indexes:        <none>
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=e6f8b357-aab5-42d5-aa4f-8f44ae2dffd8
+           batch.kubernetes.io/job-name=pairs-map
+           controller-uid=e6f8b357-aab5-42d5-aa4f-8f44ae2dffd8
+           job-name=pairs-map
+  Containers:
+   pairs:
+    Image:      vacancy-pairs:lab
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      map
+      --run-id
+      lab-final
+    Limits:
+      cpu:     1
+      memory:  192Mi
+    Requests:
+      cpu:     250m
+      memory:  64Mi
+    Environment Variables from:
+      rustfs-credentials  Secret  Optional: false
+    Environment:
+      LAB_S3_ENDPOINT:  http://rustfs.lab-data.svc.cluster.local:9000
+    Mounts:             <none>
+  Volumes:              <none>
+  Node-Selectors:       <none>
+  Tolerations:          <none>
+Events:
+  Type     Reason                Age   From            Message
+  ----     ------                ----  ----            -------
+  Normal   SuccessfulCreate      25s   job-controller  Created pod: pairs-map-0-77ftq
+  Normal   SuccessfulCreate      25s   job-controller  Created pod: pairs-map-1-kwl6s
+  Warning  BackoffLimitExceeded  16s   job-controller  Job has reached the specified backoff limit

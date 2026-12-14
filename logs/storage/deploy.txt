@@ -1,0 +1,51 @@
+$ kubectl --context default apply -f storage/rustfs.yaml
+Warning: resource namespaces/lab-data is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by kubectl apply. kubectl apply should only be used on resources created declaratively by either kubectl create --save-config or kubectl apply. The missing annotation will be patched automatically.
+namespace/lab-data configured
+persistentvolumeclaim/rustfs-data created
+deployment.apps/rustfs created
+service/rustfs created
+$ python storage/secret.py --context default --credentials <destination-credentials>
+secret/rustfs-credentials created
+$ kubectl -n lab-data rollout status deployment/rustfs --timeout=300s
+Waiting for deployment "rustfs" rollout to finish: 0 of 1 updated replicas are available...
+E1214 03:48:01.810567   46251 reflector.go:204] "Failed to watch" err="starting" reflector="k8s.io/client-go/tools/watch/informerwatcher.go:162" type="*unstructured.Unstructured"
+Waiting for deployment "rustfs" rollout to finish: 0 of 1 updated replicas are available...
+deployment "rustfs" successfully rolled out
+$ kubectl -n lab-data get deployment,pod,pvc,service -o wide
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                        SELECTOR
+deployment.apps/rustfs   1/1     1            1           25s   rustfs       rustfs/rustfs:1.0.1@sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c   app=rustfs
+
+NAME                          READY   STATUS      RESTARTS   AGE   IP          NODE              NOMINATED NODE   READINESS GATES
+pod/pairs-measure-mhwc4       0/1     Completed   0          24s   <none>      colima-kube-lab   <none>           <none>
+pod/pairs-oom-ptg64           0/1     OOMKilled   0          30s   <none>      colima-kube-lab   <none>           <none>
+pod/pairs-tuned-7628z         1/1     Running     0          16s   10.42.0.7   colima-kube-lab   <none>           <none>
+pod/rustfs-845fb69f45-75675   1/1     Running     0          25s   10.42.0.9   colima-kube-lab   <none>           <none>
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/rustfs-data   Bound    pvc-6be7d91a-4b91-4b78-b369-8ebe447379cb   6Gi        RWO            local-path     <unset>                 25s   Filesystem
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/rustfs   ClusterIP   10.43.229.60   <none>        9000/TCP   25s   app=rustfs
+$ kubectl -n lab-data get endpointslices -l kubernetes.io/service-name=rustfs -o wide
+NAME           ADDRESSTYPE   PORTS   ENDPOINTS   AGE
+rustfs-lbl8v   IPv4          9000    10.42.0.9   25s
+Defaulted container "rustfs" out of: rustfs, data-permissions (init)
+$ kubectl -n lab-data port-forward --address 127.0.0.1 svc/rustfs 19000:9000
+Forwarding from 127.0.0.1:19000 -> 9000
+Handling connection for 19000
+GET /health/ready: HTTP 200
+$ python storage/migrate.py --source-credentials <old-credentials> --dest-credentials <destination-credentials> --parts <shards> --runtime <runtime> --output logs/storage/migration.json
+{"bucket": "hh-lake", "key": "raw/it_vacancies_2024.csv", "bytes": 847619384, "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65"}
+{"bucket": "hh-lake", "key": "parts/part-0.csv", "bytes": 13555051, "sha256": "12ad692cb1f6daedf00dc8fabac7e9c009c205ab1f10e6a2564ab19311cbf842", "rows": 57347, "index": 0}
+{"bucket": "hh-lake", "key": "parts/part-1.csv", "bytes": 13597408, "sha256": "eb126fdc0b00fb69d72bd7275375a72c1a85b401278bdc5941e652a1b3eb1f1f", "rows": 57347, "index": 1}
+{"bucket": "hh-lake", "key": "parts/part-2.csv", "bytes": 13567680, "sha256": "e434d8b4c1c650df08e9c38752d0e5f24212a3d8c66b89762427ce013cf8ddc7", "rows": 57347, "index": 2}
+{"bucket": "hh-lake", "key": "parts/part-3.csv", "bytes": 13527471, "sha256": "7989a7c320f0e87ae197bc447ccc10e7217106bc72d8e7ae1629e5585150a7f1", "rows": 57347, "index": 3}
+{"event": "CALC_INPUTS_READY", "csv": {"bucket": "hh-lake", "key": "raw/it_vacancies_2024.csv", "bytes": 847619384, "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65"}, "manifest": {"bucket": "hh-lake", "key": "parts/manifest.json", "bytes": 933, "sha256": "220f7e2afcdcaeeea94cd1497c4f2dc4aa90b5294c6dcc823dca31eedddf32fa"}}
+{"bucket": "it-vacancies", "key": "it_vacancies_2024.csv", "bytes": 847619384, "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65"}
+{"bucket": "it-vacancies", "prefix": "json/", "verified": 1000, "payload_bytes": 5437070, "key_file_checksums_sha256": "daa77dbb7e3ae2e961585aa5b5f3b41333515642d5acd37a5266cf825adebd88"}
+$ kubectl -n lab-data exec deployment/rustfs -- du -sh /data/disk1 /data/disk2 /data/disk3 /data/disk4
+Defaulted container "rustfs" out of: rustfs, data-permissions (init)
+844M	/data/disk1
+844M	/data/disk2
+844M	/data/disk3
+844M	/data/disk4
